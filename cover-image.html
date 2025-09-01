@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebook Cover Prompt Generator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --brand-accent-primary: #22d3ee;
+      --brand-accent-hover: #67e8f9;
+      --brand-accent-success: #34d399;
+      --brand-bg-dark: #111827;
+      --brand-text-on-accent: #111827;
+      --cf-red: #dc3545;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #1f2937, #111827);
+      min-height: 100vh;
+      color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 2rem 2rem;
+    }
+
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+
+    .step-card {
+      background: rgba(31, 41, 55, 0.5);
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+    }
+
+    .step-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--brand-accent-primary);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background: var(--brand-accent-primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 800;
+      font-size: 2rem;
+      color: var(--brand-bg-dark);
+      margin-right: 1.5rem;
+      box-shadow: 0 10px 25px rgba(34, 211, 238, 0.4);
+      border: 5px solid rgba(103, 232, 249, 0.5);
+    }
+
+    .step-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .input-section {
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .input-group label {
+      font-weight: 800;
+      color: #d1d5db;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      padding: 1.5rem;
+      background: #374151;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-family: inherit;
+      color: #f9fafb;
+      font-weight: 500;
+    }
+
+    .btn {
+      background-color: var(--brand-accent-primary);
+      color: var(--brand-text-on-accent);
+      border: none;
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-align: center;
+      display: inline-block;
+      min-width: 200px;
+    }
+
+    .btn:hover {
+      background-color: var(--brand-accent-hover);
+      transform: scale(1.05);
+    }
+
+    .prompt-container {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      padding: 2rem;
+      margin-top: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .prompt-text {
+      color: #f8f9fa;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      font-family: 'Source Code Pro', monospace;
+      white-space: pre-wrap;
+    }
+
+    .copy-btn {
+      margin-top: 1rem;
+      background-color: var(--brand-accent-success);
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background-color: #10b981;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="steps-container">
+      <!-- Step 1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">1</div>
+          <div class="step-title">Image Ideas</div>
+        </div>
+        <div class="input-section">
+          <div class="input-group">
+            <label for="ebook-title">📘 Enter Your Ebook Title:</label>
+            <input type="text" id="ebook-title" placeholder="My Ebook Title" />
+            <button class="btn" onclick="generatePrompt(1)">Generate Prompt</button>
+          </div>
+        </div>
+        <div class="prompt-container" id="prompt-container-1" style="display:none;">
+          <div class="prompt-text" id="prompt1"></div>
+          <button class="copy-btn" onclick="copyPrompt(1)">Copy Prompt</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">2</div>
+          <div class="step-title">Choose Best</div>
+        </div>
+        <button class="btn" onclick="generatePrompt(2)">Generate Prompt</button>
+        <div class="prompt-container" id="prompt-container-2" style="display:none;">
+          <div class="prompt-text" id="prompt2"></div>
+          <button class="copy-btn" onclick="copyPrompt(2)">Copy Prompt</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">3</div>
+          <div class="step-title">AI Tool Cover Prompt</div>
+        </div>
+        <div class="input-section">
+          <div class="input-group">
+            <label for="image-idea">🖼️ Paste Your Chosen Image Idea:</label>
+            <textarea id="image-idea" placeholder="A scenic mountain sunrise with a lone traveler..."></textarea>
+            <button class="btn" onclick="generatePrompt(3)">Generate Prompt</button>
+          </div>
+        </div>
+        <div class="prompt-container" id="prompt-container-3" style="display:none;">
+          <div class="prompt-text" id="prompt3"></div>
+          <button class="copy-btn" onclick="copyPrompt(3)">Copy Prompt</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-card">
+        <div class="step-header">
+          <div class="step-number">4</div>
+          <div class="step-title">Resize Image</div>
+        </div>
+        <button class="btn" onclick="generatePrompt(4)">Generate Prompt</button>
+        <div class="prompt-container" id="prompt-container-4" style="display:none;">
+          <div class="prompt-text" id="prompt4"></div>
+          <button class="copy-btn" onclick="copyPrompt(4)">Copy Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generatePrompt(step) {
+      let output = '';
+      if (step === 1) {
+        const title = document.getElementById('ebook-title').value.trim();
+        if (!title) {
+          alert('Please enter your ebook title.');
+          return;
+        }
+        output = `I have written an ebook, it's title is: "${title}".\n\nRead and understand the attached file, it contains the content of the ebook.\n\nBased on this topic, please suggest a few real-life photo-style image idea that would be suitable for the cover of this ebook and ideal for the realistic illustration of this ebook.\n\nThe images should:\n1. Be realistic photos (not illustrations or graphics)\n2. Contain no text (I will add the text manually later)\n3. Visually reflect the theme and emotional tone of the ebook.`;
+      } else if (step === 2) {
+        output = `Which one is the best?`;
+      } else if (step === 3) {
+        const idea = document.getElementById('image-idea').value.trim();
+        if (!idea) {
+          alert('Please paste your chosen image idea.');
+          return;
+        }
+        output = `I would go for this image idea: ${idea}\n\nBased on this topic, please write the clear and effective prompt, in less than 1000 characters, to create the cover image with [AI Tool], that would be suitable for the cover of this ebook and ideal for the realistic illustration of this ebook.\n\nThe images should:\n1. Be realistic photos (not illustrations or graphics)\n2. Contain no text (I will add the text manually later)\n3. Visually reflect the theme and emotional tone of the ebook.`;
+      } else if (step === 4) {
+        output = `Resize this realistic photo representing sized 752x408 pixels.`;
+      }
+
+      document.getElementById(`prompt${step}`).textContent = output;
+      document.getElementById(`prompt-container-${step}`).style.display = 'block';
+    }
+
+    function copyPrompt(step) {
+      const text = document.getElementById(`prompt${step}`).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Prompt copied to clipboard!');
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+  </script>
+</body>
+</html>
